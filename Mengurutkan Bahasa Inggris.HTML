@@ -1,0 +1,219 @@
+       
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengurutkan Kata Bahasa Inggris</title>
+<style>
+    body {
+        background-color: #004d00; /* hijau tua */
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        background-color: #99ff99; /* hijau muda */
+        border-radius: 15px;
+        padding: 20px;
+        display: inline-block;
+    }
+    #word-bank {
+        margin: 15px 0;
+    }
+    .word {
+        background-color: white;
+        color: black;
+        padding: 10px 15px;
+        margin: 5px;
+        border-radius: 10px;
+        display: inline-block;
+        cursor: grab;
+        font-weight: bold;
+    }
+    #drop-area {
+        background-color: white; /* teks area putih */
+        color: black;
+        min-height: 60px;
+        padding: 10px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+    button {
+        margin: 10px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    #checkBtn { background-color: #006600; color: white; }
+    #resetBtn { background-color: #cc0000; color: white; }
+    #feedback {
+        font-size: 18px;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Urutkan Kata Bahasa Inggris yang Benar!</h2>
+    <p>Susun kalimat dari kata-kata berikut:</p>
+
+    <div id="word-bank"></div>
+
+    <div id="drop-area" ondrop="drop(event)" ondragover="allowDrop(event)">
+        <p>Tarik kata ke sini sesuai urutan yang benar...</p>
+    </div>
+
+    <div>
+        <button id="checkBtn" onclick="checkAnswer()">Hasil</button>
+        <button id="resetBtn" onclick="resetGame()">Reset</button>
+    </div>
+
+    <div id="feedback"></div>
+</div>
+
+<script>
+    const words = ["I", "am", "going", "to", "the", "market"];
+    let shuffled = [];
+
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+    function renderWords() {
+        const wordBank = document.getElementById("word-bank");
+        wordBank.innerHTML = "";
+        shuffled.forEach((word, index) => {
+            const span = document.createElement("span");
+            span.textContent = word;
+            span.className = "word";
+         <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengurutkan Kata Bahasa Inggris</title>
+<style>
+  body {
+    background-color: #004d00; /* hijau tua */
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    padding: 30px;
+  }
+  .container {
+    background-color: #90ee90; /* hijau muda */
+    border-radius: 20px;
+    padding: 20px;
+    width: 80%;
+    margin: auto;
+  }
+  #word-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .word {
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: grab;
+    user-select: none;
+  }
+  textarea {
+    width: 80%;
+    height: 100px;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: white; /* teks area putih */
+    color: black;
+    resize: none;
+  }
+  button {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  #checkBtn { background-color: #006400; color: white; }
+  #resetBtn { background-color: #ff6347; color: white; }
+  #feedback {
+    font-size: 18px;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Susunlah Kata-Kata Berikut dengan Benar</h2>
+    <p>Seret dan jatuhkan kata ke area teks di bawah ini agar menjadi kalimat yang benar.</p>
+
+    <div id="word-container"></div>
+
+    <textarea id="sentence" placeholder="Letakkan kata di sini..."></textarea><br>
+
+    <button id="checkBtn" onclick="checkAnswer()">Hasil</button>
+    <button id="resetBtn" onclick="resetGame()">Reset</button>
+
+    <div id="feedback"></div>
+  </div>
+
+<script>
+  const correctSentence = "I am going to the market";
+  let words = ["I", "am", "going", "to", "the", "market"];
+
+  // Fungsi acak
+  function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+  }
+
+  // Tampilkan kata secara acak
+  function displayWords() {
+    const container = document.getElementById("word-container");
+    container.innerHTML = "";
+    const shuffled = shuffle([...words]);
+    shuffled.forEach(word => {
+      const span = document.createElement("div");
+      span.className = "word";
+      span.textContent = word;
+      span.draggable = true;
+      span.addEventListener("dragstart", dragStart);
+      container.appendChild(span);
+    });
+  }
+
+  function dragStart(event) {
+    event.dataTransfer.setData("text", event.target.textContent);
+  }
+
+  const textArea = document.getElementById("sentence");
+  textArea.addEventListener("dragover", event => event.preventDefault());
+  textArea.addEventListener("drop", event => {
+    event.preventDefault();
+    const data = event.dataTransfer.getData("text");
+    textArea.value += (textArea.value ? " " : "") + data;
+
+    // Hilangkan kata dari daftar setelah dipindah
+    const wordsDiv = document.querySelectorAll(".word");
+    wordsDiv.forEach(div => {
+      if (div.textContent === data) div.remove();
+    });
+  });
+
+  function checkAnswer() {
+    const userAnswer = textArea.value.trim();
+    const feedback = document.getElementById("feedback");
+    if (userAnswer.toLowerCase() === corre
+ 
